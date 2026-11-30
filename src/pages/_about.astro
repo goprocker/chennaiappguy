@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+const stack = ['React Native', 'Flutter', 'React', 'Next.js', 'Node.js', 'Firebase', 'Supabase', 'Figma'];
+---
+<Base title="About" description="About the Chennai App Guy.">
+  <section class="section">
+    <p class="eyebrow">About</p>
+    <h1 class="display">Hi, I'm the <span class="serif">Chennai App Guy</span></h1>
+    <div class="reveal" style="max-width:680px;margin-top:48px;font-size:20px;color:var(--muted)">
+      <p>I'm an independent developer based in Chennai. I help founders and small businesses turn ideas into apps and websites that people actually use.</p>
+      <p>When you work with me, you work with me directly: no agency layers, no handoffs. I design, build and ship, and I keep you in the loop every week.</p>
+      <p>[Add a line about your background, years of experience, or something personal.]</p>
+    </div>
+  </section>
+  <section class="section">
+    <p class="eyebrow reveal">Tools I use</p>
+    <div class="btns reveal">
+      {stack.map((s) => <span class="btn">{s}</span>)}
+    </div>
+  </section>
+</Base>

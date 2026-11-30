@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, services, projects, process } from '../data/site.js';
+const words = ['I', 'build', 'apps', 'people'];
+const marquee = ['Mobile apps', 'Web apps', 'MVPs', 'Dashboards', 'UI design', 'APIs'];
+---
+<Base>
+  <section class="section hero">
+    {site.available && <span class="badge"><span class="live"></span>Available for new projects</span>}
+    <h1 class="display">
+      {words.map((w, i) => <><span class="word"><span style={`animation-delay:${i * 0.08}s`}>{w}</span></span>{' '}</>)}
+      <span class="word"><span class="serif" style="animation-delay:.4s">love to use.</span></span>
+    </h1>
+    <p class="lede reveal">Hi, I'm the Chennai App Guy. I design and build mobile apps and websites for founders and small teams, from first idea to launch.</p>
+    <div class="btns reveal">
+      <a class="btn primary" href="/contact">Start a project &rarr;</a>
+      <a class="btn" href="/work">See my work</a>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {[...marquee, ...marquee].map((m) => <span>{m}</span>)}
+    </div>
+  </div>
+
+  <section class="section">
+    <p class="eyebrow reveal">Selected work</p>
+    <h2 class="h2 reveal">Things I've <span class="serif">shipped</span></h2>
+    <div class="grid-2">
+      {projects.slice(0, 2).map((p) => (
+        <a class="project reveal" href="/work">
+          <div class="thumb" style={`--h:${p.hue}`}><div class="phone"></div></div>
+          <div class="meta"><div><h3>{p.title}</h3><p>{p.blurb}</p></div><span class="tag">{p.kind} · {p.year}</span></div>
+        </a>
+      ))}
+    </div>
+    <div class="btns reveal" style="margin-top:40px"><a class="btn" href="/work">All projects &rarr;</a></div>
+  </section>
+
+  <section class="section">
+    <p class="eyebrow reveal">What I do</p>
+    <h2 class="h2 reveal">One person, <span class="serif">end to end</span></h2>
+    <div class="rows">
+      {services.map((s) => (
+        <div class="row reveal"><span class="n">{s.n}</span><div><h3>{s.title}</h3><p>{s.body}</p></div></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="eyebrow reveal">How I work</p>
+    <h2 class="h2 reveal">Simple and <span class="serif">honest</span></h2>
+    <div class="steps">
+      {process.map((p, i) => (
+        <div class="step reveal" style={`transition-delay:${i * 0.08}s`}><b>{p.step}</b><p>{p.body}</p></div>
+      ))}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { services, process } from '../data/site.js';
+---
+<Base title="Services" description="Mobile apps, web apps, MVPs and design, built by one developer in Chennai.">
+  <section class="section">
+    <p class="eyebrow">Services</p>
+    <h1 class="display">What I can <span class="serif">build</span> for you</h1>
+    <div class="rows">
+      {services.map((s) => (
+        <div class="row reveal"><span class="n">{s.n}</span><div><h3>{s.title}</h3><p>{s.body}</p></div></div>
+      ))}
+    </div>
+  </section>
+  <section class="section">
+    <p class="eyebrow reveal">Process</p>
+    <h2 class="h2 reveal">From call to <span class="serif">launch</span></h2>
+    <div class="steps">
+      {process.map((p) => <div class="step reveal"><b>{p.step}</b><p>{p.body}</p></div>)}
+    </div>
+    <div class="btns reveal" style="margin-top:48px"><a class="btn primary" href="/contact">Get a quote &rarr;</a></div>
+  </section>
+</Base>

@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+---
+<Base title="Contact" description="Start a project with the Chennai App Guy.">
+  <section class="section">
+    <p class="eyebrow">Contact</p>
+    <h1 class="display">Let's <span class="serif">talk</span></h1>
+    <p class="lede" style="margin-top:24px">Tell me a bit about your idea. I reply within a day. Or email me directly at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    <form class="form" id="contact">
+      <div class="field"><label for="name">Your name</label><input id="name" name="name" required autocomplete="name" /></div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email" /></div>
+      <div class="field">
+        <label for="type">What do you need?</label>
+        <select id="type" name="type"><option>Mobile app</option><option>Web app</option><option>MVP</option><option>Design</option><option>Something else</option></select>
+      </div>
+      <div class="field"><label for="msg">About your project</label><textarea id="msg" name="message" required></textarea></div>
+      <div><button class="btn primary" type="submit">Send message &rarr;</button></div>
+    </form>
+  </section>
+  <script define:vars={{ email: site.email }}>
+    // Opens the visitor's email app with the form filled in.
+    // TODO: swap for Formspree / Netlify Forms to receive messages directly.
+    document.getElementById('contact').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const body = `Name: ${f.get('name')}\nEmail: ${f.get('email')}\nType: ${f.get('type')}\n\n${f.get('message')}`;
+      location.href = `mailto:${email}?subject=${encodeURIComponent('New project: ' + f.get('type'))}&body=${encodeURIComponent(body)}`;
+    });
+  </script>
+</Base>

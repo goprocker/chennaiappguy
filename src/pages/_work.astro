@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects } from '../data/site.js';
+---
+<Base title="Work" description="Apps and websites I've designed and built.">
+  <section class="section">
+    <p class="eyebrow">Work</p>
+    <h1 class="display">Selected <span class="serif">projects</span></h1>
+    <div class="grid-2">
+      {projects.map((p) => (
+        <article class="project reveal">
+          <div class="thumb" style={`--h:${p.hue}`}><div class="phone"></div></div>
+          <div class="meta"><div><h3>{p.title}</h3><p>{p.blurb}</p></div><span class="tag">{p.kind} · {p.year}</span></div>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
