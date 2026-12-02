@@ -1,0 +1,20 @@
+{
+  "className": "Class A2",
+  "messages": [
+    { "date": "2026-12-02", "title": "Sample: Record submission", "body": "Submit lab records by Friday." },
+    { "date": "2026-12-01", "title": "Sample: Room change", "body": "Maths moves to Room 204 this week." }
+  ],
+  "periods": ["9:00", "10:00", "11:15", "12:15", "2:00"],
+  "timetable": {
+    "Monday": ["Maths", "Physics", "English", "Chemistry", "Lab"],
+    "Tuesday": ["Physics", "Maths", "Computer", "English", "Sports"],
+    "Wednesday": ["Chemistry", "English", "Maths", "Physics", "Library"],
+    "Thursday": ["Computer", "Chemistry", "Physics", "Maths", "Lab"],
+    "Friday": ["English", "Computer", "Chemistry", "Maths", "Seminar"]
+  },
+  "schedule": [
+    { "date": "2026-12-07", "event": "Sample: Unit test 3" },
+    { "date": "2026-12-14", "event": "Sample: Project review" },
+    { "date": "2026-12-25", "event": "Sample: Holiday" }
+  ]
+}

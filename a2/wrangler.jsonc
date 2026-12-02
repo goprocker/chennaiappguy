@@ -1,0 +1,6 @@
+{
+  "name": "a2-class-dashboard",
+  "compatibility_date": "2026-11-27",
+  "routes": [{ "pattern": "a2.chennaiappguy.me", "custom_domain": true }],
+  "assets": { "directory": "dist" }
+}
