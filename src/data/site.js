@@ -2,7 +2,7 @@
 export const site = {
   name: 'Chennai App Guy',
   domain: 'chennaiappguy.me',
-  email: 'hello@chennaiappguy.me', // TODO: your real email
+  email: 'hello@chennaiappguy.me',
   city: 'Chennai, India',
   available: true,
   socials: [

@@ -2,7 +2,9 @@
 
 Personal site for Chennai App Guy, built with [Astro](https://astro.build) and hosted on Cloudflare Workers.
 
-Right now the home page is a coming soon page. The full site (work, services, about, contact) is already built in `src/pages/` as `_*.astro` files, which Astro skips.
+The home page (`src/pages/index.astro`) is drawn live with the 247 letters of the Tamil alphabet. The WebGL letter engine and every shape live in `src/scripts/letters.ts`.
+
+Files in `src/pages/` that start with `_` are not published: the earlier film version (`_film-v1.astro`) and the older work, services, about and contact pages.
 
 ## Commands
 
@@ -12,8 +14,6 @@ npm run dev      # local preview at http://localhost:4321
 npm run deploy   # build and publish to Cloudflare
 ```
 
-## Launching the full site
+## Editing
 
-1. Delete `src/pages/index.astro` (the coming soon page).
-2. Rename `_index.astro`, `_work.astro`, `_services.astro`, `_about.astro` and `_contact.astro` to drop the leading `_`.
-3. Edit your details in `src/data/site.js`.
+Your details and projects are in `src/data/site.js`. The four projects there are still placeholders, and the home page labels them that way.
