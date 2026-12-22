@@ -1,6 +1,8 @@
 ---
 // Home page: 247 Tamil letters play every shape. The engine is in src/scripts/letters.ts.
 import { site, projects } from '../data/site.js';
+// Placeholder projects have a [bracketed] title. The section appears once a real one is added.
+const shown = projects.filter((p) => !p.title.startsWith('['));
 const title = `${site.name} | Apps, websites and motion from Chennai`;
 const description = 'The portfolio of the Chennai App Guy, drawn live with the 247 letters of the Tamil alphabet.';
 ---
@@ -63,19 +65,21 @@ const description = 'The portfolio of the Chennai App Guy, drawn live with the 2
       </div>
     </section>
 
+    {shown.length > 0 && (
     <section class="work" data-shape="p0" data-theme="night">
       <div>
         <h2>Now showing</h2>
         <ol>
-          {projects.map((p, i) => (
+          {shown.map((p, i) => (
             <li data-shape={`p${i}`} class={i ? '' : 'on'}>
-              <h3>{p.title.replace(/[[\]]/g, '')}</h3>
-              <p>{p.kind}, {p.year} <span>Placeholder</span></p>
+              <h3>{p.title}</h3>
+              <p>{p.kind}, {p.year}</p>
             </li>
           ))}
         </ol>
       </div>
     </section>
+    )}
 
     <section data-shape="end" data-theme="red">
       <div class="wide">
@@ -134,7 +138,6 @@ const description = 'The portfolio of the Chennai App Guy, drawn live with the 2
     li.on { opacity: 1; }
     h3 { font-size: clamp(38px, 5.4vw, 96px); font-weight: 800; line-height: .95; letter-spacing: -.045em; font-stretch: 75%; transition: font-stretch .35s cubic-bezier(.2, .7, .2, 1); }
     li.on h3 { font-stretch: 125%; }
-    li span { margin-left: 8px; padding: 3px 8px 1px; background: #b3122b; color: #fff; font-size: 14px; }
 
     @media (orientation: portrait) {
       #wall { height: 60svh; }

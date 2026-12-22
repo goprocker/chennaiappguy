@@ -16,4 +16,4 @@ npm run deploy   # build and publish to Cloudflare
 
 ## Editing
 
-Your details and projects are in `src/data/site.js`. The four projects there are still placeholders, and the home page labels them that way.
+Your details and projects are in `src/data/site.js`. Projects with a `[bracketed]` title are placeholders. The home page hides its projects section until at least one has a real title.
